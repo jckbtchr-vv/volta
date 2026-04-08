@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTA — Fresh Energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   VOLTA — Swiss / Apple Design System
+   White + Bright Orange
+   ═══════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'SF Pro Display';
+  src: local('SF Pro Display'), local('.SFNSDisplay'), local('SFProDisplay-Regular');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+:root {
+  --white: #FFFFFF;
+  --off-white: #FAFAFA;
+  --gray-50: #F5F5F7;
+  --gray-100: #E8E8ED;
+  --gray-200: #D2D2D7;
+  --gray-400: #86868B;
+  --gray-600: #6E6E73;
+  --gray-800: #424245;
+  --black: #1D1D1F;
+
+  --orange: #FF6B00;
+  --orange-light: #FF8A33;
+  --orange-dark: #E05E00;
+  --orange-glow: rgba(255, 107, 0, 0.12);
+  --orange-subtle: rgba(255, 107, 0, 0.06);
+
+  --font: 'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 10rem;
+
+  --max-width: 1200px;
+  --gutter: clamp(1.5rem, 5vw, 4rem);
+
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.5s;
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+
+::selection {
+  background: var(--orange);
+  color: var(--white);
+}
+
+/* ─── Typography — Apple Style, Bold ─── */
+h1, h2, h3, h4 {
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: clamp(3.5rem, 9vw, 6.5rem); font-weight: 800; }
+h2 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); font-weight: 700; }
+h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 700; }
+h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; }
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.body-lg {
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+
+.body-sm {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ─── Animations ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+}
+.reveal-stagger.visible > * { opacity: 1; transform: translateY(0); }
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 0.08s; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 0.16s; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 0.24s; }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 0.32s; }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 0.4s; }
+
+.page {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease);
+}
+.page.active { display: block; }
+.page.active.visible-page { opacity: 1; }
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s var(--ease);
+}
+
+.nav.scrolled {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.nav-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--black);
+}
+
+.nav-logo span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-600);
+  transition: color 0.25s;
+  position: relative;
+}
+
+.nav-link:hover { color: var(--black); }
+
+.nav-link.active {
+  color: var(--black);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--orange);
+  border-radius: 1px;
+}
+
+.nav-cart {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  transition: color 0.25s;
+}
+
+.nav-cart:hover { color: var(--black); }
+
+.nav-cart-count {
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.625rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--black);
+  transition: all 0.3s var(--ease);
+  border-radius: 1px;
+}
+
+.nav-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+@media (max-width: 768px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100dvh;
+    background: var(--white);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    transition: right 0.4s var(--ease-out);
+  }
+  .nav-links.open { right: 0; }
+  .nav-link { font-size: 1.25rem; }
+}
+
+/* ═══════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 2rem;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 980px;
+  transition: all 0.3s var(--ease);
+}
+
+.btn-primary:hover {
+  background: var(--orange-dark);
+  transform: scale(1.02);
+}
+
+.btn-primary svg { width: 14px; height: 14px; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--orange);
+  transition: gap 0.3s var(--ease);
+}
+
+.btn-secondary:hover { gap: 0.75rem; }
+.btn-secondary svg { width: 14px; height: 14px; }
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.875rem 2rem;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 980px;
+  transition: all 0.3s var(--ease);
+}
+
+.btn-dark:hover { background: #333; transform: scale(1.02); }
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-3xl) var(--gutter) var(--space-2xl);
+  position: relative;
+  background: var(--white);
+}
+
+.hero-content {
+  max-width: 820px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem 0.375rem 0.375rem;
+  background: var(--orange-glow);
+  border-radius: 980px;
+  margin-bottom: var(--space-lg);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.7s var(--ease-out) 0.2s forwards;
+}
+
+.hero-eyebrow-dot {
+  width: 24px;
+  height: 24px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-eyebrow-dot svg {
+  width: 12px;
+  height: 12px;
+  color: var(--white);
+}
+
+.hero-eyebrow span {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+}
+
+.hero h1 {
+  margin-bottom: var(--space-md);
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.8s var(--ease-out) 0.4s forwards;
+}
+
+.hero h1 .orange { color: var(--orange); }
+
+.hero-sub {
+  max-width: 540px;
+  margin: 0 auto var(--space-xl);
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.7s var(--ease-out) 0.65s forwards;
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.7s var(--ease-out) 0.85s forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 0.5s var(--ease-out) 1.3s forwards;
+}
+
+.hero-scroll span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--gray-400);
+  letter-spacing: 0.05em;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: var(--gray-200);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--orange);
+  animation: scrollPulse 2s var(--ease) infinite;
+}
+
+@keyframes scrollPulse {
+  0% { top: -100%; }
+  50% { top: 100%; }
+  100% { top: 100%; }
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   PRODUCT GRID
+   ═══════════════════════════════════════════ */
+.products-section {
+  padding: var(--space-3xl) 0 var(--space-2xl);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-2xl);
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.section-header p {
+  max-width: 360px;
+  color: var(--gray-600);
+  font-size: 0.9375rem;
+  margin-top: var(--space-xs);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.product-card {
+  cursor: pointer;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--gray-50);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+}
+
+.product-image {
+  aspect-ratio: 1/1;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.product-card:hover .product-image-inner { transform: scale(1.04); }
+
+/* Product gradients — orange-tinted for supplements, neutral for apparel */
+.product-image-inner.energy { background: linear-gradient(145deg, #FF9A44 0%, #FF6B00 50%, #E05E00 100%); }
+.product-image-inner.nad { background: linear-gradient(145deg, #2C3E50 0%, #1A252F 50%, #0D1117 100%); }
+.product-image-inner.creatine { background: linear-gradient(145deg, #A8E6CF 0%, #56B870 50%, #2D8A4E 100%); }
+.product-image-inner.collagen { background: linear-gradient(145deg, #FFB4A2 0%, #FF8A73 50%, #E87461 100%); }
+.product-image-inner.colostrum { background: linear-gradient(145deg, #F5F5F7 0%, #E8E8ED 50%, #D2D2D7 100%); }
+.product-image-inner.tee-navy { background: linear-gradient(145deg, #2C3E5A 0%, #1B2838 50%, #0F1922 100%); }
+.product-image-inner.tee-opps { background: linear-gradient(145deg, #333 0%, #1D1D1F 50%, #000 100%); }
+.product-image-inner.hat { background: linear-gradient(145deg, #FF8A33 0%, #FF6B00 50%, #CC5500 100%); }
+.product-image-inner.pullover-brown { background: linear-gradient(145deg, #8B7355 0%, #6E5A42 50%, #574834 100%); }
+.product-image-inner.pullover-cream { background: linear-gradient(145deg, #F5F5F0 0%, #E8E4DC 50%, #D8D2C8 100%); }
+.product-image-inner.short-m { background: linear-gradient(145deg, #90C4A8 0%, #5FA87A 50%, #3D8A58 100%); }
+.product-image-inner.short-w { background: linear-gradient(145deg, #F0C4BC 0%, #E0A89C 50%, #CC9488 100%); }
+.product-image-inner.tank { background: linear-gradient(145deg, #F0EDE8 0%, #E0DCD4 50%, #CCC6BC 100%); }
+
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--white);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--orange);
+  border-radius: 980px;
+}
+
+.product-info {
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.product-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.125rem;
+}
+
+.product-type {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+}
+
+.product-price {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--black);
+}
+
+/* ═══════════════════════════════════════════
+   SCIENCE / PHILOSOPHY
+   ═══════════════════════════════════════════ */
+.philosophy {
+  padding: var(--space-3xl) 0;
+  background: var(--black);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--orange-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.philosophy-visual {
+  aspect-ratio: 1/1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 107, 0, 0.15);
+}
+
+.orb-1 { width: 100%; height: 100%; animation: spin 30s linear infinite; }
+.orb-2 { width: 70%; height: 70%; animation: spin 20s linear infinite reverse; }
+.orb-3 { width: 40%; height: 40%; animation: spin 12s linear infinite; }
+
+.orb-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 16px var(--orange);
+}
+
+.orb-1 .orb-dot { top: 0; left: 50%; transform: translate(-50%, -50%); }
+.orb-2 .orb-dot { top: 50%; right: 0; transform: translate(50%, -50%); }
+.orb-3 .orb-dot { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+
+.orb-center {
+  width: 80px;
+  height: 80px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(255, 107, 0, 0.3);
+  z-index: 1;
+}
+
+.orb-center span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.philosophy-content .label { color: var(--orange); }
+
+.philosophy-content h2 {
+  margin: var(--space-sm) 0 var(--space-md);
+  color: var(--white);
+}
+
+.philosophy-text {
+  color: rgba(255,255,255,0.6);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin-bottom: var(--space-xl);
+  max-width: 440px;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .philosophy-grid { grid-template-columns: 1fr; }
+  .philosophy-visual { max-width: 360px; margin: 0 auto; }
+}
+
+/* ═══════════════════════════════════════════
+   CAFE TEASER
+   ═══════════════════════════════════════════ */
+.cafe-teaser {
+  padding: var(--space-3xl) 0;
+}
+
+.cafe-teaser-inner {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.cafe-image-main {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #1D1D1F 0%, #333 40%, #555 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cafe-image-main::after {
+  content: 'VOLTA CAFE';
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: rgba(255,255,255,0.08);
+  line-height: 1;
+}
+
+.cafe-teaser-content .label { margin-bottom: var(--space-xs); display: block; }
+
+.cafe-teaser-content h2 { margin-bottom: var(--space-md); }
+
+.cafe-teaser-content > p {
+  color: var(--gray-600);
+  margin-bottom: var(--space-lg);
+  max-width: 380px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.cafe-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+}
+
+.cafe-detail svg {
+  width: 18px;
+  height: 18px;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .cafe-teaser-inner { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+.testimonials {
+  padding: var(--space-3xl) 0;
+  background: var(--gray-50);
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0.5rem 0;
+}
+
+.testimonial-track::-webkit-scrollbar { display: none; }
+
+.testimonial-card {
+  min-width: min(380px, 85vw);
+  scroll-snap-align: start;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 16px;
+  flex-shrink: 0;
+  border: 1px solid var(--gray-100);
+}
+
+.testimonial-stars {
+  color: var(--orange);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.testimonial-text {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
+  color: var(--black);
+  letter-spacing: -0.01em;
+}
+
+.testimonial-author {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+
+/* ═══════════════════════════════════════════
+   NEWSLETTER
+   ═══════════════════════════════════════════ */
+.newsletter {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+}
+
+.newsletter h2 { margin-bottom: 0.5rem; }
+
+.newsletter .body-lg {
+  max-width: 420px;
+  margin: 0 auto var(--space-xl);
+}
+
+.newsletter-form {
+  display: flex;
+  max-width: 440px;
+  margin: 0 auto;
+  background: var(--gray-50);
+  border-radius: 980px;
+  overflow: hidden;
+  border: 1px solid var(--gray-100);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.newsletter-form:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-glow);
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.875rem 1.5rem;
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  color: var(--black);
+  outline: none;
+}
+
+.newsletter-form input::placeholder { color: var(--gray-400); }
+
+.newsletter-form button {
+  padding: 0.75rem 1.75rem;
+  margin: 0.25rem;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 980px;
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+
+.newsletter-form button:hover { background: var(--orange-dark); }
+
+/* ═══════════════════════════════════════════
+   SHOP PAGE
+   ═══════════════════════════════════════════ */
+.shop-hero {
+  padding: calc(var(--space-3xl) + 40px) 0 var(--space-xl);
+  text-align: center;
+}
+
+.shop-hero p {
+  color: var(--gray-600);
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.filter-btn {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--gray-400);
+  border-radius: 980px;
+  transition: all 0.25s;
+  border: 1px solid transparent;
+}
+
+.filter-btn.active {
+  color: var(--black);
+  background: var(--gray-50);
+  border-color: var(--gray-200);
+}
+
+.filter-btn:hover:not(.active) {
+  color: var(--gray-800);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding-bottom: var(--space-3xl);
+}
+
+/* ═══════════════════════════════════════════
+   PRODUCT DETAIL
+   ═══════════════════════════════════════════ */
+.pdp {
+  padding: calc(var(--space-3xl) + 40px) 0 var(--space-3xl);
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.pdp-image {
+  aspect-ratio: 1/1;
+  border-radius: 24px;
+  overflow: hidden;
+  position: sticky;
+  top: 80px;
+}
+
+.pdp-image-inner {
+  width: 100%;
+  height: 100%;
+}
+
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-md);
+  font-size: 0.8125rem;
+  color: var(--gray-400);
+}
+
+.pdp-breadcrumb a { transition: color 0.2s; }
+.pdp-breadcrumb a:hover { color: var(--orange); }
+.pdp-breadcrumb svg { width: 12px; height: 12px; }
+
+.pdp-content h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.25rem;
+}
+
+.pdp-subtitle {
+  font-size: 0.9375rem;
+  color: var(--gray-400);
+  margin-bottom: var(--space-sm);
+}
+
+.pdp-price {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--orange);
+  margin-bottom: var(--space-lg);
+}
+
+.pdp-description {
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+  max-width: 460px;
+}
+
+.pdp-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: var(--space-2xl);
+}
+
+.qty-select {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--gray-200);
+  border-radius: 980px;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 44px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  color: var(--gray-600);
+  transition: all 0.2s;
+}
+
+.qty-btn:hover { background: var(--gray-50); color: var(--black); }
+
+.qty-value {
+  width: 32px;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.btn-add-cart {
+  flex: 1;
+  height: 48px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 980px;
+  transition: all 0.3s var(--ease);
+}
+
+.btn-add-cart:hover { background: var(--orange-dark); transform: scale(1.01); }
+
+.pdp-accordion { border-top: 1px solid var(--gray-100); }
+
+.pdp-accordion-item { border-bottom: 1px solid var(--gray-100); }
+
+.pdp-accordion-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.125rem 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.pdp-accordion-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--gray-400);
+  transition: transform 0.3s var(--ease);
+}
+
+.pdp-accordion-item.open .pdp-accordion-icon { transform: rotate(45deg); }
+
+.pdp-accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease-out);
+}
+
+.pdp-accordion-body-inner {
+  padding-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--gray-600);
+}
+
+@media (max-width: 768px) {
+  .pdp-grid { grid-template-columns: 1fr; }
+  .pdp-image { position: relative; top: 0; }
+}
+
+/* ═══════════════════════════════════════════
+   CAFE PAGE
+   ═══════════════════════════════════════════ */
+.cafe-hero {
+  padding: calc(var(--space-3xl) + 40px) 0 var(--space-xl);
+  text-align: center;
+}
+
+.cafe-hero h1 .orange { color: var(--orange); }
+
+.cafe-content { padding: 0 0 var(--space-3xl); }
+
+.cafe-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: var(--space-2xl);
+}
+
+.cafe-gallery-item {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.cafe-gallery-item:first-child { grid-row: span 2; }
+
+.cafe-gallery-img {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cafe-gallery-item:hover .cafe-gallery-img { transform: scale(1.04); }
+
+.cafe-gallery-img.g1 { background: linear-gradient(135deg, #1D1D1F 0%, #3a3a3c 50%, #555 100%); min-height: 100%; }
+.cafe-gallery-img.g2 { background: linear-gradient(135deg, #FF8A33 0%, #FF6B00 100%); }
+.cafe-gallery-img.g3 { background: linear-gradient(135deg, #F5F5F7 0%, #E8E8ED 100%); }
+.cafe-gallery-img.g4 { background: linear-gradient(135deg, #333 0%, #1D1D1F 100%); }
+.cafe-gallery-img.g5 { background: linear-gradient(135deg, #FF6B00 0%, #E05E00 100%); }
+
+@media (max-width: 768px) {
+  .cafe-gallery { grid-template-columns: 1fr 1fr; }
+  .cafe-gallery-item:first-child { grid-row: auto; }
+}
+
+.cafe-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.cafe-info-block h4 {
+  margin-bottom: var(--space-sm);
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--orange);
+  display: inline-block;
+}
+
+.cafe-info-block p,
+.cafe-info-block li {
+  font-size: 0.9375rem;
+  line-height: 1.75;
+  color: var(--gray-600);
+}
+
+.cafe-map {
+  margin-top: var(--space-2xl);
+  aspect-ratio: 3/1;
+  background: var(--gray-50);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gray-100);
+}
+
+.cafe-map span {
+  color: var(--gray-400);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .cafe-info-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT PAGE
+   ═══════════════════════════════════════════ */
+.about-hero {
+  padding: calc(var(--space-3xl) + 40px) 0 var(--space-xl);
+  text-align: center;
+}
+
+.about-hero h1 .orange { color: var(--orange); }
+
+.about-intro { padding: 0 0 var(--space-3xl); }
+
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.about-intro-text {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.55;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--black);
+}
+
+.about-intro-detail {
+  color: var(--gray-600);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.about-intro-detail p + p { margin-top: 1rem; }
+
+@media (max-width: 768px) {
+  .about-intro-grid { grid-template-columns: 1fr; }
+}
+
+.about-science {
+  padding: var(--space-3xl) 0;
+  background: var(--black);
+  color: var(--white);
+}
+
+.about-science-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto var(--space-2xl);
+}
+
+.about-science-header .label { color: var(--orange); }
+.about-science-header h2 { margin: var(--space-sm) 0; }
+.about-science-header p { color: rgba(255,255,255,0.5); font-size: 1.0625rem; }
+
+.science-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.science-step {
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  transition: border-color 0.3s;
+}
+
+.science-step:hover { border-color: var(--orange); }
+
+.science-step-num {
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: var(--space-sm);
+}
+
+.science-step h4 { color: var(--white); margin-bottom: 0.75rem; }
+
+.science-step p {
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .science-steps { grid-template-columns: 1fr; }
+}
+
+.about-values { padding: var(--space-3xl) 0; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.value-card {
+  padding: 2rem;
+  background: var(--gray-50);
+  border-radius: 16px;
+  border: 1px solid var(--gray-100);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.value-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+}
+
+.value-card h4 { margin-bottom: 0.75rem; }
+
+.value-card p {
+  color: var(--gray-600);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .values-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   CONTACT PAGE
+   ═══════════════════════════════════════════ */
+.contact-hero {
+  padding: calc(var(--space-3xl) + 40px) 0 var(--space-xl);
+  text-align: center;
+}
+
+.contact-content { padding: 0 0 var(--space-3xl); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-2xl);
+}
+
+.contact-info h3 { margin-bottom: var(--space-lg); }
+
+.contact-block { margin-bottom: var(--space-lg); }
+
+.contact-block h4 {
+  font-family: var(--font);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.375rem;
+}
+
+.contact-block p,
+.contact-block a {
+  font-size: 0.9375rem;
+  color: var(--gray-600);
+  line-height: 1.65;
+}
+
+.contact-block a:hover { color: var(--orange); }
+
+.form-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: var(--space-xl);
+  background: var(--gray-50);
+  border-radius: 980px;
+  padding: 0.25rem;
+  width: fit-content;
+}
+
+.form-tab {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--gray-400);
+  border-radius: 980px;
+  transition: all 0.25s;
+}
+
+.form-tab.active {
+  color: var(--black);
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  background: var(--white);
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  color: var(--black);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  -webkit-appearance: none;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-glow);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  border-radius: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-submit {
+  display: inline-flex;
+  padding: 0.875rem 2.5rem;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 980px;
+  margin-top: 0.5rem;
+  transition: all 0.3s;
+}
+
+.form-submit:hover { background: var(--orange-dark); transform: scale(1.02); }
+
+@media (max-width: 768px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  padding: var(--space-2xl) 0 var(--space-lg);
+  background: var(--black);
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.footer-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.footer-logo span { color: var(--orange); }
+
+.footer-tagline {
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+.footer-col h5 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: var(--space-sm);
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.4);
+  padding: 0.2rem 0;
+  transition: color 0.25s;
+}
+
+.footer-col a:hover { color: var(--orange); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.8125rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-social a {
+  color: rgba(255,255,255,0.3);
+  transition: color 0.25s;
+}
+
+.footer-social a:hover { color: var(--orange); }
+
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; gap: 0.75rem; text-align: center; }
+}
+
+/* ═══════════════════════════════════════════
+   MODAL
+   ═══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+
+.modal-overlay.active { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--white);
+  max-width: 480px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  border-radius: 20px;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 0.4s var(--ease-out);
+}
+
+.modal-overlay.active .modal { transform: translateY(0) scale(1); }
+
+.modal-close {
+  float: right;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close:hover { color: var(--black); background: var(--gray-50); }
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo" data-page="home">V<span>O</span>LTA</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#" class="nav-link active" data-page="home">Home</a>
+    <a href="#" class="nav-link" data-page="shop">Shop</a>
+    <a href="#" class="nav-link" data-page="cafe">Cafe</a>
+    <a href="#" class="nav-link" data-page="about">About</a>
+    <a href="#" class="nav-link" data-page="contact">Contact</a>
+    <a href="#" class="nav-cart">
+      Bag <span class="nav-cart-count">0</span>
+    </a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HOME
+     ═══════════════════════════════════════════ -->
+<div class="page active visible-page" id="page-home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <span>Vita-Serum Technology</span>
+      </div>
+      <h1>Energy,<br><span class="orange">reimagined.</span></h1>
+      <p class="hero-sub body-lg">Liposomal delivery meets clean ingredients. 10x the absorption of pills or powders &mdash; without the crash.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary" data-page="shop">
+          Shop Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-secondary" data-page="about">
+          How it works
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <span class="label">The Collection</span>
+          <h2>What fuels<br>your best.</h2>
+          <p>Five Vita-Serums engineered for performance, longevity, and recovery.</p>
+        </div>
+        <a href="#" class="btn-secondary" data-page="shop">
+          View All
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="product-grid reveal-stagger">
+        <div class="product-card" data-product="energy">
+          <div class="product-image">
+            <div class="product-image-inner energy"></div>
+            <span class="product-badge">Best Seller</span>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Energy Supplement</div>
+              <div class="product-type">Vita-Serum &middot; 6oz</div>
+            </div>
+            <div class="product-price">$49</div>
+          </div>
+        </div>
+        <div class="product-card" data-product="nad">
+          <div class="product-image">
+            <div class="product-image-inner nad"></div>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">NAD+ Supplement</div>
+              <div class="product-type">Vita-Serum &middot; 6oz</div>
+            </div>
+            <div class="product-price">$85</div>
+          </div>
+        </div>
+        <div class="product-card" data-product="creatine">
+          <div class="product-image">
+            <div class="product-image-inner creatine"></div>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Creatine Supplement</div>
+              <div class="product-type">Vita-Serum &middot; 6oz</div>
+            </div>
+            <div class="product-price">$35</div>
+          </div>
+        </div>
+        <div class="product-card" data-product="collagen">
+          <div class="product-image">
+            <div class="product-image-inner collagen"></div>
+          </div>
+          <div class="product-info">
+            <div>
+              <div class="product-name">Collagen Supplement</div>
+              <div class="product-type">Vita-Serum &middot; 6oz</div>
+            </div>
+            <div class="product-price">$55</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy">
+    <div class="container">
+      <div class="philosophy-grid">
+        <div class="philosophy-visual reveal">
+          <div class="orb orb-1"><div class="orb-dot"></div></div>
+          <div class="orb orb-2"><div class="orb-dot"></div></div>
+          <div class="orb orb-3"><div class="orb-dot"></div></div>
+          <div class="orb-center"><span>V</span></div>
+        </div>
+        <div class="philosophy-content reveal">
+          <span class="label">The Science</span>
+          <h2>Liposomal<br>absorption.</h2>
+          <p class="philosophy-text">Our Vita-Serum technology wraps nutrients in phospholipid layers &mdash; the same material as your cell membranes &mdash; delivering them directly into your bloodstream.</p>
+          <div class="stat-row">
+            <div>
+              <div class="stat-number">10x</div>
+              <div class="stat-label">Better absorption</div>
+            </div>
+            <div>
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Bioavailability</div>
+            </div>
+            <div>
+              <div class="stat-number">0</div>
+              <div class="stat-label">Artificial fillers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cafe-teaser">
+    <div class="container">
+      <div class="cafe-teaser-inner reveal">
+        <div class="cafe-image-main"></div>
+        <div class="cafe-teaser-content">
+          <span class="label">Nashville, TN</span>
+          <h2>The world's first energy cafe.</h2>
+          <p>A space where science meets ritual. Visit us in Nashville to experience VOLTA as it was meant to be.</p>
+          <div class="cafe-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>514 Hagan St, Nashville TN</span>
+          </div>
+          <div class="cafe-detail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Mon &ndash; Sat &middot; 7am &ndash; 5pm</span>
+          </div>
+          <a href="#" class="btn-secondary" data-page="cafe" style="margin-top: 1.5rem;">
+            Visit the Cafe
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom: var(--space-xl);">
+        <div>
+          <span class="label">Testimonials</span>
+          <h2>Real results.</h2>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="testimonial-track">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p class="testimonial-text">"I've tried every energy supplement on the market. VOLTA is the first one that gives me clean, sustained focus without any crash. It's not even close."</p>
+          <span class="testimonial-author">Michael R. &mdash; Nashville, TN</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p class="testimonial-text">"The NAD+ serum has genuinely changed my mornings. I wake up sharper and the effects last all day. Worth every penny."</p>
+          <span class="testimonial-author">Sarah K. &mdash; Austin, TX</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p class="testimonial-text">"As a gym owner, I stock VOLTA for my clients. The liposomal creatine absorbs so much better than powders. My members notice the difference immediately."</p>
+          <span class="testimonial-author">James T. &mdash; Atlanta, GA</span>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">&starf; &starf; &starf; &starf; &starf;</div>
+          <p class="testimonial-text">"Visited the Nashville cafe and became a convert. The collagen serum has become a non-negotiable part of my routine. My skin has never looked better."</p>
+          <span class="testimonial-author">Priya M. &mdash; Los Angeles, CA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <div class="container reveal">
+      <span class="label">Stay Connected</span>
+      <h2>Join the movement.</h2>
+      <p class="body-lg">New products, science drops, and Nashville cafe updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Done!'; this.querySelector('input').value='';">
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SHOP
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-shop">
+  <section class="shop-hero">
+    <div class="container">
+      <span class="label">The Collection</span>
+      <h1>Shop</h1>
+      <p>Supplements, apparel, and everything VOLTA.</p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="supplement">Supplements</button>
+        <button class="filter-btn" data-filter="apparel">Apparel</button>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PRODUCT DETAIL
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-product">
+  <section class="pdp">
+    <div class="container">
+      <div class="pdp-grid">
+        <div class="pdp-image">
+          <div class="pdp-image-inner" id="pdpImage"></div>
+        </div>
+        <div class="pdp-content">
+          <div class="pdp-breadcrumb">
+            <a href="#" data-page="shop">Shop</a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            <span id="pdpBreadcrumb">Product</span>
+          </div>
+          <h1 id="pdpTitle">Product Name</h1>
+          <p class="pdp-subtitle" id="pdpSubtitle">Vita-Serum</p>
+          <div class="pdp-price" id="pdpPrice">$49</div>
+          <p class="pdp-description" id="pdpDesc">Description.</p>
+          <div class="pdp-actions">
+            <div class="qty-select">
+              <button class="qty-btn" onclick="updateQty(-1)">&minus;</button>
+              <span class="qty-value" id="qtyValue">1</span>
+              <button class="qty-btn" onclick="updateQty(1)">+</button>
+            </div>
+            <button class="btn-add-cart" onclick="addToCart()">Add to Bag</button>
+          </div>
+          <div class="pdp-accordion" id="pdpAccordion"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CAFE
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-cafe">
+  <section class="cafe-hero">
+    <div class="container">
+      <span class="label">Nashville, Tennessee</span>
+      <h1>The <span class="orange">VOLTA</span><br>Cafe</h1>
+    </div>
+  </section>
+  <section class="cafe-content">
+    <div class="container">
+      <div class="cafe-gallery reveal">
+        <div class="cafe-gallery-item"><div class="cafe-gallery-img g1"></div></div>
+        <div class="cafe-gallery-item"><div class="cafe-gallery-img g2"></div></div>
+        <div class="cafe-gallery-item"><div class="cafe-gallery-img g3"></div></div>
+        <div class="cafe-gallery-item"><div class="cafe-gallery-img g4"></div></div>
+        <div class="cafe-gallery-item"><div class="cafe-gallery-img g5"></div></div>
+      </div>
+      <div class="cafe-info-grid reveal">
+        <div class="cafe-info-block">
+          <h4>Visit</h4>
+          <p>514 Hagan St<br>Nashville, TN 37203</p>
+          <p style="margin-top:0.5rem;">In the heart of Wedgewood-Houston.</p>
+        </div>
+        <div class="cafe-info-block">
+          <h4>Hours</h4>
+          <ul>
+            <li>Monday &ndash; Friday: 7am &ndash; 5pm</li>
+            <li>Saturday: 8am &ndash; 4pm</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+        <div class="cafe-info-block">
+          <h4>Experience</h4>
+          <p>The world's first energy drink cafe. Every Vita-Serum on our menu, crafted into drinks, shots, and blends you can't get anywhere else.</p>
+        </div>
+      </div>
+      <div class="cafe-map reveal">
+        <span>Map &middot; 514 Hagan St, Nashville TN 37203</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <span class="label">Our Story</span>
+      <h1>Built on<br><span class="orange">better.</span></h1>
+    </div>
+  </section>
+  <section class="about-intro">
+    <div class="container">
+      <div class="about-intro-grid reveal">
+        <div class="about-intro-text">
+          VOLTA was born from a simple frustration: why does every energy product on the market rely on the same broken delivery systems? Pills that dissolve in stomach acid. Powders that pass through unabsorbed. We knew there had to be a better way.
+        </div>
+        <div class="about-intro-detail">
+          <p>We spent two years developing our Vita-Serum technology &mdash; a liposomal delivery system that wraps each nutrient in phospholipid layers identical to your cell membranes. The result is near-complete bioavailability: your body actually absorbs what you take.</p>
+          <p>Today, VOLTA operates from Nashville, Tennessee, where we formulate, test, and serve our products at the world's first energy drink cafe. Every batch is third-party tested. Every ingredient is intentional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-science">
+    <div class="container">
+      <div class="about-science-header reveal">
+        <span class="label">How It Works</span>
+        <h2>The science of<br>Vita-Serum.</h2>
+        <p>Three steps between you and nutrients that actually work.</p>
+      </div>
+      <div class="science-steps reveal-stagger">
+        <div class="science-step">
+          <div class="science-step-num">01</div>
+          <h4>Liposomal Encapsulation</h4>
+          <p>Each nutrient is encapsulated in a phospholipid bilayer &mdash; the same material that forms your cell membranes. This protects the payload from stomach acid degradation.</p>
+        </div>
+        <div class="science-step">
+          <div class="science-step-num">02</div>
+          <h4>Direct Cellular Delivery</h4>
+          <p>Because the liposome mimics your cells, it passes through the intestinal wall intact and merges directly with cell membranes, delivering nutrients inside the cell.</p>
+        </div>
+        <div class="science-step">
+          <div class="science-step-num">03</div>
+          <h4>Sustained Release</h4>
+          <p>Unlike traditional supplements that spike and crash, liposomal delivery provides a steady, sustained release of nutrients over hours &mdash; clean energy that lasts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-values">
+    <div class="container">
+      <div class="section-header reveal" style="margin-bottom: var(--space-2xl);">
+        <div>
+          <span class="label">Our Values</span>
+          <h2>What we stand for.</h2>
+        </div>
+      </div>
+      <div class="values-grid reveal-stagger">
+        <div class="value-card">
+          <h4>Radical Transparency</h4>
+          <p>Every ingredient listed. Every batch third-party tested. No proprietary blends, no hidden fillers. You deserve to know exactly what you're putting in your body.</p>
+        </div>
+        <div class="value-card">
+          <h4>Science First</h4>
+          <p>We don't chase trends. Every product is grounded in peer-reviewed research and formulated by scientists who care more about efficacy than marketing claims.</p>
+        </div>
+        <div class="value-card">
+          <h4>No Compromises</h4>
+          <p>Premium ingredients cost more. Liposomal technology costs more. We chose to build the best product possible, not the cheapest one to manufacture.</p>
+        </div>
+        <div class="value-card">
+          <h4>Community Driven</h4>
+          <p>From our Nashville cafe to our wholesale partners in gyms and med spas across the country &mdash; VOLTA grows because people share what actually works.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     CONTACT
+     ═══════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="contact-hero">
+    <div class="container">
+      <span class="label">Get in Touch</span>
+      <h1>Let's talk.</h1>
+    </div>
+  </section>
+  <section class="contact-content">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>We'd love to<br>hear from you.</h3>
+          <div class="contact-block">
+            <h4>General</h4>
+            <p><a href="mailto:hello@drinkvolta.com">hello@drinkvolta.com</a></p>
+          </div>
+          <div class="contact-block">
+            <h4>Wholesale</h4>
+            <p><a href="mailto:wholesale@drinkvolta.com">wholesale@drinkvolta.com</a></p>
+          </div>
+          <div class="contact-block">
+            <h4>Cafe</h4>
+            <p>514 Hagan St<br>Nashville, TN 37203</p>
+          </div>
+          <div class="contact-block">
+            <h4>Follow</h4>
+            <p>
+              <a href="https://instagram.com/drinkvolta" target="_blank">Instagram</a><br>
+              <a href="https://tiktok.com/@drinkvolta" target="_blank">TikTok</a>
+            </p>
+          </div>
+        </div>
+        <div>
+          <div class="form-tabs">
+            <button class="form-tab active" data-form="general">General</button>
+            <button class="form-tab" data-form="wholesale">Wholesale</button>
+          </div>
+          <form class="form-panel active" id="form-general" onsubmit="event.preventDefault(); alert('Message sent!');">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-input" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Message</label>
+              <textarea class="form-textarea" required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message</button>
+          </form>
+          <form class="form-panel" id="form-wholesale" onsubmit="event.preventDefault(); alert('Application received!');">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Business Name</label>
+                <input type="text" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Business Type</label>
+                <select class="form-select" required>
+                  <option value="">Select type</option>
+                  <option>Gym / Fitness Center</option>
+                  <option>Med Spa</option>
+                  <option>Cafe / Restaurant</option>
+                  <option>Retail Store</option>
+                  <option>Office / Corporate</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Contact Name</label>
+                <input type="text" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Website / Social</label>
+                <input type="text" class="form-input">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tax ID / EIN</label>
+              <input type="text" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estimated Volume & Needs</label>
+              <textarea class="form-textarea" placeholder="Tell us about your business and estimated monthly volume."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">V<span>O</span>LTA</div>
+        <p class="footer-tagline">Energy, reimagined.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#" data-page="shop" data-filter-to="supplement">Supplements</a>
+        <a href="#" data-page="shop" data-filter-to="apparel">Apparel</a>
+        <a href="#" data-page="contact" data-form-to="wholesale">Wholesale</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#" data-page="about">About</a>
+        <a href="#" data-page="cafe">Cafe</a>
+        <a href="#" data-page="contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <a href="https://instagram.com/drinkvolta" target="_blank">Instagram</a>
+        <a href="https://tiktok.com/@drinkvolta" target="_blank">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VOLTA. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="https://instagram.com/drinkvolta" target="_blank" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://tiktok.com/@drinkvolta" target="_blank" aria-label="TikTok">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const products = [
+  {
+    id: 'energy', name: 'VOLTA Energy Supplement', type: 'Vita-Serum', category: 'supplement',
+    price: 49, badge: 'Best Seller', imageClass: 'energy',
+    subtitle: 'Vita-Serum \u00b7 6oz Bottle',
+    desc: 'Clean, sustained energy powered by liposomal caffeine. No jitters, no crash \u2014 just hours of focused energy. Our revolutionary Vita-Serum format delivers caffeine directly to your cells for 10x the absorption of traditional energy drinks or pills.',
+    ingredients: 'Natural Caffeine, L-Theanine, B-Complex Vitamins, Phospholipid Complex, Purified Water, Natural Flavors',
+    benefits: ['Sustained energy without crash', 'Enhanced mental clarity', 'No artificial sweeteners or fillers', 'Liposomal delivery for maximum absorption'],
+    usage: 'Take one tablespoon (15ml) directly or mix into your favorite beverage. Best taken in the morning or early afternoon.'
+  },
+  {
+    id: 'nad', name: 'VOLTA NAD+ Supplement', type: 'Vita-Serum', category: 'supplement',
+    price: 85, imageClass: 'nad',
+    subtitle: 'Vita-Serum \u00b7 6oz Bottle',
+    desc: 'Cellular regeneration at its finest. NAD+ is essential for energy metabolism, DNA repair, and healthy aging. Our liposomal delivery ensures near-complete bioavailability.',
+    ingredients: 'Nicotinamide Mononucleotide (NMN), Phospholipid Complex, Resveratrol, Purified Water, Natural Flavors',
+    benefits: ['Supports cellular energy production', 'Promotes healthy aging', 'Enhances DNA repair mechanisms', 'Superior absorption vs. capsules'],
+    usage: 'Take one tablespoon (15ml) daily, preferably in the morning on an empty stomach.'
+  },
+  {
+    id: 'creatine', name: 'VOLTA Creatine Supplement', type: 'Vita-Serum', category: 'supplement',
+    price: 35, imageClass: 'creatine',
+    subtitle: 'Vita-Serum \u00b7 6oz Bottle',
+    desc: 'The most bioavailable creatine on the market. Skip the loading phase \u2014 liposomal creatine delivers directly to muscle cells, supporting strength and cognitive function from day one.',
+    ingredients: 'Creatine Monohydrate, Phospholipid Complex, Magnesium Bisglycinate, Purified Water, Natural Flavors',
+    benefits: ['No loading phase required', 'Supports muscle strength & power', 'Cognitive performance benefits', 'No bloating or water retention'],
+    usage: 'Take one tablespoon (15ml) daily. Can be taken any time of day.'
+  },
+  {
+    id: 'collagen', name: 'VOLTA Collagen Supplement', type: 'Vita-Serum', category: 'supplement',
+    price: 55, imageClass: 'collagen',
+    subtitle: 'Vita-Serum \u00b7 6oz Bottle',
+    desc: 'Radiant skin, strong joints, healthy hair \u2014 from the inside out. Our liposomal collagen peptides bypass digestive degradation, delivering intact collagen directly where your body needs it.',
+    ingredients: 'Hydrolyzed Collagen Peptides (Types I & III), Vitamin C, Hyaluronic Acid, Phospholipid Complex, Purified Water',
+    benefits: ['Improved skin elasticity & hydration', 'Joint & connective tissue support', 'Stronger hair & nails', 'Enhanced with Vitamin C for synthesis'],
+    usage: 'Take one tablespoon (15ml) daily. Best taken on an empty stomach.'
+  },
+  {
+    id: 'colostrum', name: 'VOLTA Colostrum Supplement', type: 'Vita-Serum', category: 'supplement',
+    price: 55, imageClass: 'colostrum',
+    subtitle: 'Vita-Serum \u00b7 6oz Bottle',
+    desc: 'Nature\u2019s first superfood, optimized for modern performance. Bovine colostrum is rich in immunoglobulins, growth factors, and nutrients that support gut health, immunity, and recovery.',
+    ingredients: 'Bovine Colostrum (40% IgG), Lactoferrin, Phospholipid Complex, Purified Water, Natural Flavors',
+    benefits: ['Immune system fortification', 'Gut lining repair & health', 'Athletic recovery support', 'Rich in growth factors & antibodies'],
+    usage: 'Take one tablespoon (15ml) daily on an empty stomach.'
+  },
+  { id: 'tee-navy', name: 'VOLTA Classic Logo Tee', type: 'Navy Blue', category: 'apparel', price: 25, priceMax: 30, imageClass: 'tee-navy', subtitle: 'Cotton Tee \u00b7 S\u2013XL', desc: 'Premium heavyweight cotton tee with the VOLTA wordmark. Pre-shrunk and garment-dyed.', sizes: ['S', 'M', 'L', 'XL'] },
+  { id: 'tee-opps', name: 'Pray For My Opps Tee', type: 'Limited Edition', category: 'apparel', price: 25, imageClass: 'tee-opps', badge: 'Limited', subtitle: 'Cotton Tee \u00b7 S\u2013M', desc: 'Limited edition collaboration tee. Once they\u2019re gone, they\u2019re gone.', sizes: ['S', 'M'] },
+  { id: 'hat', name: 'Fresh Energy Hat', type: 'Accessory', category: 'apparel', price: 49, imageClass: 'hat', subtitle: 'Adjustable Cap', desc: 'Structured six-panel cap with the Fresh Energy mark. Premium construction.' },
+  { id: 'pullover-brown', name: 'Signature Pullover', type: 'Brown', category: 'apparel', price: 37.50, imageClass: 'pullover-brown', subtitle: 'Ribbed Pullover \u00b7 S\u2013XL', desc: 'Signature ribbed pullover in warm brown. Midweight knit, relaxed fit.', sizes: ['S', 'M', 'XL'] },
+  { id: 'pullover-cream', name: 'Signature Pullover', type: 'Cream', category: 'apparel', price: 37.50, imageClass: 'pullover-cream', subtitle: 'Ribbed Pullover \u00b7 S\u2013XL', desc: 'Signature ribbed pullover in cream. Same premium knit, lighter tone.', sizes: ['S', 'M', 'XL'] },
+  { id: 'short-m', name: "Men's Lifeguard Short", type: 'Shorts', category: 'apparel', price: 50, imageClass: 'short-m', subtitle: 'Active Short \u00b7 M\u2013XL', desc: 'Performance shorts built for movement. Quick-dry fabric, elastic waist.', sizes: ['M', 'L', 'XL'] },
+  { id: 'short-w', name: "Women's Lifeguard Short", type: 'Shorts', category: 'apparel', price: 45, imageClass: 'short-w', subtitle: 'Active Short \u00b7 XS\u2013M', desc: 'Women\u2019s performance short with a tailored fit.', sizes: ['XS', 'S', 'M'] },
+  { id: 'tank', name: "Women's Lifeguard Tank", type: 'Tank Top', category: 'apparel', price: 50, imageClass: 'tank', subtitle: 'Active Tank \u00b7 XS\u2013M', desc: 'Lightweight performance tank. Breathable, flattering, built for active days.', sizes: ['XS', 'S', 'M'] }
+];
+
+let currentPage = 'home';
+let cartCount = 0;
+
+function navigateTo(page, extra) {
+  if (page === currentPage && !extra) return;
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const al = document.querySelector(`.nav-link[data-page="${page}"]`);
+  if (al) al.classList.add('active');
+  const cur = document.getElementById(`page-${currentPage}`);
+  if (cur) {
+    cur.classList.remove('visible-page');
+    setTimeout(() => {
+      cur.classList.remove('active');
+      const nw = document.getElementById(`page-${page}`);
+      if (nw) { nw.classList.add('active'); requestAnimationFrame(() => requestAnimationFrame(() => nw.classList.add('visible-page'))); }
+      currentPage = page;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      initReveals();
+      if (extra) { if (extra.filter) setFilter(extra.filter); if (extra.form) setFormTab(extra.form); }
+    }, 250);
+  }
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navToggle').classList.remove('open');
+}
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-page]');
+  if (link) {
+    e.preventDefault();
+    const extra = {};
+    if (link.dataset.filterTo) extra.filter = link.dataset.filterTo;
+    if (link.dataset.formTo) extra.form = link.dataset.formTo;
+    navigateTo(link.dataset.page, Object.keys(extra).length ? extra : null);
+  }
+  const pc = e.target.closest('.product-card');
+  if (pc) showProduct(pc.dataset.product);
+});
+
+document.getElementById('navToggle').addEventListener('click', function() {
+  this.classList.toggle('open');
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+function renderShop(filter = 'all') {
+  const grid = document.getElementById('shopGrid');
+  const f = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = f.map(p => `
+    <div class="product-card" data-product="${p.id}">
+      <div class="product-image">
+        <div class="product-image-inner ${p.imageClass}"></div>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-info">
+        <div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-type">${p.type}${p.category === 'supplement' ? ' \u00b7 6oz' : ''}</div>
+        </div>
+        <div class="product-price">$${p.price}${p.priceMax ? '\u2013$'+p.priceMax : ''}</div>
+      </div>
+    </div>`).join('');
+}
+
+function setFilter(f) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  renderShop(f);
+}
+
+document.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
+renderShop();
+
+let currentProductQty = 1;
+
+function showProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  currentProductQty = 1;
+  document.getElementById('pdpImage').className = `pdp-image-inner ${p.imageClass}`;
+  document.getElementById('pdpBreadcrumb').textContent = p.name;
+  document.getElementById('pdpTitle').textContent = p.name;
+  document.getElementById('pdpSubtitle').textContent = p.subtitle;
+  document.getElementById('pdpPrice').textContent = `$${p.price}${p.priceMax ? '\u2013$'+p.priceMax : ''}`;
+  document.getElementById('pdpDesc').textContent = p.desc;
+  document.getElementById('qtyValue').textContent = '1';
+  const acc = document.getElementById('pdpAccordion');
+  let h = '';
+  if (p.ingredients) h += accordionItem('Ingredients', `<p>${p.ingredients}</p>`);
+  if (p.benefits) h += accordionItem('Benefits', `<ul style="padding-left:1rem;">${p.benefits.map(b => `<li style="margin-bottom:0.25rem;">\u2022 ${b}</li>`).join('')}</ul>`);
+  if (p.usage) h += accordionItem('How to Use', `<p>${p.usage}</p>`);
+  if (p.sizes) h += accordionItem('Sizes', `<p>${p.sizes.join(', ')}</p>`);
+  h += accordionItem('Shipping', '<p>Free shipping on orders over $75. Standard delivery in 3\u20135 business days.</p>');
+  acc.innerHTML = h;
+  acc.querySelectorAll('.pdp-accordion-header').forEach(hdr => {
+    hdr.addEventListener('click', () => {
+      const item = hdr.parentElement;
+      const open = item.classList.contains('open');
+      acc.querySelectorAll('.pdp-accordion-item').forEach(i => { i.classList.remove('open'); i.querySelector('.pdp-accordion-body').style.maxHeight = '0'; });
+      if (!open) { item.classList.add('open'); item.querySelector('.pdp-accordion-body').style.maxHeight = item.querySelector('.pdp-accordion-body').scrollHeight + 'px'; }
+    });
+  });
+  navigateTo('product');
+}
+
+function accordionItem(title, content) {
+  return `<div class="pdp-accordion-item"><button class="pdp-accordion-header">${title}<svg class="pdp-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button><div class="pdp-accordion-body"><div class="pdp-accordion-body-inner">${content}</div></div></div>`;
+}
+
+function updateQty(d) {
+  currentProductQty = Math.max(1, Math.min(10, currentProductQty + d));
+  document.getElementById('qtyValue').textContent = currentProductQty;
+}
+
+function addToCart() {
+  cartCount += currentProductQty;
+  document.querySelector('.nav-cart-count').textContent = cartCount;
+  const btn = document.querySelector('.btn-add-cart');
+  btn.textContent = 'Added!';
+  setTimeout(() => { btn.textContent = 'Add to Bag'; }, 1200);
+}
+
+function setFormTab(f) {
+  document.querySelectorAll('.form-tab').forEach(t => t.classList.toggle('active', t.dataset.form === f));
+  document.querySelectorAll('.form-panel').forEach(p => p.classList.toggle('active', p.id === `form-${f}`));
+}
+
+document.querySelectorAll('.form-tab').forEach(t => t.addEventListener('click', () => setFormTab(t.dataset.form)));
+
+function initReveals() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => { el.classList.remove('visible'); obs.observe(el); });
+}
+
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+document.getElementById('modalOverlay').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+document.addEventListener('DOMContentLoaded', initReveals);
+</script>
+</body>
+</html>
